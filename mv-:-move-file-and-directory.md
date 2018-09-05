@@ -160,3 +160,64 @@ $ tree
 3 directories, 12 files
 ```
 * จากตัวอย่างข้างต้น สังเกตุได้ว่า ไฟล์ที่อยู่ในไดเรกทอรี `tmp` ประกอบด้วย `index.html, test.html และ weather.py` จะถูกย้ายตามไปอยู่ในไดเรกทอรี `backup` ด้วย
+
+## การย้ายไฟล์จำนวนมากกว่า 1 ไฟล์
+
+* การย้ายไฟล์ด้วยคำสั่ง `mv` สามารถย้ายไฟล์ได้มากกว่า 1 ไฟล์ในคำสั่งเดียว 
+* เริ่มต้นด้วยการสร้างไดเรกทอรี `tmp`` ด้วยคำสั่ง
+```
+$ mkdir tmp1
+```
+จากนั้นพิมพ์คำสั่ง `tree` เพื่อตรวจสอบว่ามีไดเรกทอรี `tmp1` ปรากฎอยู่หรือไม่ ผลลัพธ์ที่ได้แสดงดังต่อไปนี้
+```
+$ tree
+.
+├── backup
+│   ├── index.htm
+│   ├── test.html
+│   ├── test.txt
+│   └── tmp
+│       ├── index.html
+│       ├── test.html
+│       └── weather.py
+├── html
+│   └── index.html
+├── index.htm
+├── index.html
+├── test.html
+├── test.py
+├── tmp1
+└── weather.py
+
+4 directories, 12 files
+```
+* จากนั้นทดสอบการย้าย (mv) ไฟล์จำนวนมากกว่าหนึ่งไฟล์ โดยพิมพ์คำสั่งดังต่อไปนี้
+```
+$ mv index.htm index.html tmp1/
+```
+* โดยคำสั่ง `mv` จะต้องส่งอาร์กิวเม้น (argument) โดยอาร์กิวเม้นตัวแรก (n) ถึงตัวที่ n-1 จะเป็นไฟล์หรือไดเรกทอรีที่ต้องการย้าย และอาร์กิวเม้นตัวสุดท้าย (n) จะระบุเป็นไดเรกทอรีปลายทาง ดังนั้น คำสั่ง `mv index.htm index.html tmp1/` จึงหมายถึงการย้ายไฟล์ `index.htm และ index.html` ไปไว้ยังไดเรกทอรีปลายทางคือ `tmp1/`
+* จากนั้นตรวจสอบความถูกต้องด้วยการพิมพ์คำสั่ง `tree` เพื่อดูผลลัพธ์
+```
+$ tree
+.
+├── backup
+│   ├── index.htm
+│   ├── test.html
+│   ├── test.txt
+│   └── tmp
+│       ├── index.html
+│       ├── test.html
+│       └── weather.py
+├── html
+│   └── index.html
+├── test.html
+├── test.py
+├── tmp1
+│   ├── index.htm
+│   └── index.html
+└── weather.py
+
+4 directories, 12 files
+```
+
+* สำหรับคำสั่ง `mv` สามารถใช้งานร่วมกับเครื่องหมายที่เรียกว่า `wildcard` เช่นเครื่องหมาย asterisk (*) หรือ `question mark (?)`  ได้เช่นเดียวกันกับคำสั่ง `cp` สามารถอ่านรายละเอียดเพิ่มเติมได้ที่บทความ [cp : copy file and directory](https://github.com/mrolarik/Linux-Command/wiki/cp-:-copy-file-and-directory)
