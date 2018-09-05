@@ -6,6 +6,7 @@ Welcome to the Linux-Command wiki!
 * [rm & rmdir - remove files and directories](https://github.com/mrolarik/Linux-Command/wiki/rm-&-rmdir-:-remove-file-and-directory)
 * [ping](https://github.com/mrolarik/Linux-Command/wiki/Ping)
 * [top - show current process running](https://github.com/mrolarik/Linux-Command/wiki/Top-:-Show-Current-Running-Process)
+* [rsync]()
 
 
 
