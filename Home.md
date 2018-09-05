@@ -7,6 +7,8 @@ Welcome to the Linux-Command wiki!
 * [ping](https://github.com/mrolarik/Linux-Command/wiki/Ping)
 * [top - show current process running](https://github.com/mrolarik/Linux-Command/wiki/Top-:-Show-Current-Running-Process)
 * [rsync]()
+* [user]()
+* [password]()
 
 
 
