@@ -1,3 +1,10 @@
 Welcome to the Linux-Command wiki!
 
+* [tree](https://github.com/mrolarik/Linux-Command/wiki/tree)
+* [cp - copy files and directories](https://github.com/mrolarik/Linux-Command/wiki/cp-:-copy-file-and-directory)
+* [ping](https://github.com/mrolarik/Linux-Command/wiki/Ping)
+* [top - show current process running](https://github.com/mrolarik/Linux-Command/wiki/Top-:-Show-Current-Running-Process)
+
+
+
 * [Backup Data](https://github.com/mrolarik/Linux-Command/wiki/Backup-data-using-bash-script)
