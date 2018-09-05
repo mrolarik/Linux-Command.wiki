@@ -1,13 +1,13 @@
 คำสั่ง `mv` หรือ `move`เป็นคำสั่งที่ใช้สำหรับย้าย (move) ไฟล์หรือไดเรกทอรี โดยย้ายจากไดเรกทอรีหนึ่งไปยังอีกที่หนึ่ง
 
 ## การเรียกใช้คำสั่ง `mv`
-*
+* หากพิมพ์คำสั่ง `mv` ลงไปยัง Terminal จะเกิดข้อผิดพลาด เนื่องจากคำสั่ง `mv` จะต้องส่งอาร์กิวเม้น (argument) ไปด้วย ดังนั้นจึงแสดงข้อผิดพลาดดังต่อไปนี้
 ```
 $ mv
 mv: missing file operand
 Try 'mv --help' for more information.
 ```
-*
+* หากต้องการดูวิธีการใช้คำสั่ง `mv` สามารถทำได้โดยพิมพ์คำสั่ง `mv --help` ซึ่งแสดงดังต่อไปนี้
 ```
 $ mv --help
 Usage: mv [OPTION]... [-T] SOURCE DEST
@@ -51,7 +51,7 @@ or available locally via: info '(coreutils) mv invocation'
 
 ```
 
-*
+* โดยคำสั่ง `mv` จะต้องระบุไฟล์หรือไดเรกทอรีต้นทาง (SOURCE) ที่ต้องการย้าย และไดเรกทอรี่ที่จัดเก็บปลายทาง (DESTINATION: DEST) 
 ```
 $ mv --help
 Usage: mv [OPTION]... [-T] SOURCE DEST
