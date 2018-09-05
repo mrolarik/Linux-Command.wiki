@@ -1,1 +1,3 @@
-d
+* rmdir
+* rm
+* rm -rf
