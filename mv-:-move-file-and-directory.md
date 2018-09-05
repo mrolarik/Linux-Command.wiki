@@ -59,3 +59,104 @@ Usage: mv [OPTION]... [-T] SOURCE DEST
   or:  mv [OPTION]... -t DIRECTORY SOURCE...
 Rename SOURCE to DEST, or move SOURCE(s) to DIRECTORY.
 ```
+
+## การย้ายไฟล์จำนวน 1 ไฟล์
+* เริ่มต้นด้วยการดูโครงสร้างของไดเรกทอรี่และไฟล์โดยพิมพ์คำสั่ง `tree` ผลลัพธ์ที่ได้แสดงดังต่อไปนี้
+```
+s$ tree
+.
+├── backup
+│   ├── index.htm
+│   └── test.html
+├── html
+│   └── index.html
+├── index.htm
+├── index.html
+├── test.html
+├── test.py
+├── test.txt
+├── tmp
+│   ├── index.html
+│   ├── test.html
+│   └── weather.py
+└── weather.py
+
+3 directories, 12 files
+```
+ให้สังเกตุที่จำนวนของไฟล์ซึ่งมีทั้งหมด `12 ไฟล์`
+
+* จากตัวอย่างข้างต้นหากต้องการย้ายไฟล์ `test.txt` ไปไว้ในไดเรกทอรี่ `backup` สามารถทำได้โดยพิมพ์คำสั่งดังต่อไปนี้
+```
+$ tree
+.
+├── backup
+│   ├── index.htm
+│   ├── test.html
+│   └── test.txt
+├── html
+│   └── index.html
+├── index.htm
+├── index.html
+├── test.html
+├── test.py
+├── tmp
+│   ├── index.html
+│   ├── test.html
+│   └── weather.py
+└── weather.py
+
+3 directories, 12 files
+```
+จากตัวอย่างข้างต้นเมื่อย้ายไฟล์ `test.txt` ไปไว้ที่ไดเรกทอรี่ `backup` สังเกตุได้ว่าจำนวนไฟล์ยังมีจำนวน `12 ไฟล์` เท่าเดิม
+
+## การย้ายไดเรกทอรี
+* สำหรับการย้ายไดเรกทอรี หากไดเรกทอรีมีไฟล์อยู่ก็จะทำการย้ายทั้งไดเรกทอรีและไฟล์ไปพร้อมกัน 
+* เริ่มต้นด้วยการพิมพ์คำสั่ง `tree` เพื่อตรวจสอบข้อมูลไฟล์และไดเรกทอรี
+```
+$ tree
+.
+├── backup
+│   ├── index.htm
+│   ├── test.html
+│   └── test.txt
+├── html
+│   └── index.html
+├── index.htm
+├── index.html
+├── test.html
+├── test.py
+├── tmp
+│   ├── index.html
+│   ├── test.html
+│   └── weather.py
+└── weather.py
+
+3 directories, 12 files
+```
+* ตัวอย่างต่อไปนี้จะทดสอบการย้ายไดเรอทอรี `tmp` ไปไว้ในไดเรกทอรี `backup` ดังนั้นสามารถทำได้โดยพิมพ์คำสั่งดังต่อไปนี้
+```
+$ mv tmp/ backup/
+```
+จากนั้นให้พิมพ์คำสั่ง `tree` เพื่อดูการเปลี่ยนแปลง
+```
+$ tree
+.
+├── backup
+│   ├── index.htm
+│   ├── test.html
+│   ├── test.txt
+│   └── tmp
+│       ├── index.html
+│       ├── test.html
+│       └── weather.py
+├── html
+│   └── index.html
+├── index.htm
+├── index.html
+├── test.html
+├── test.py
+└── weather.py
+
+3 directories, 12 files
+```
+* จากตัวอย่างข้างต้น สังเกตุได้ว่า ไฟล์ที่อยู่ในไดเรกทอรี `tmp` ประกอบด้วย `index.html, test.html และ weather.py` จะถูกย้ายตามไปอยู่ในไดเรกทอรี `backup` ด้วย
