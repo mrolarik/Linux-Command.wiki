@@ -270,6 +270,99 @@ $ find -type d
 
 * ตัวเลือก `-type` หมายถึงประเภทของข้อมูล ดังนั้น `f` จึงหมายถึงไฟล์ และ `d` หมายถึงไดเรกทอรี
 
-
-
 ## คำสั่ง `locate`
+* `locate` คือคำสั่งให้แสดงที่อยู่ของไฟล์หรือไดเรกทอรี สามารถใช้คำสั่ง `locate --help` เพื่อดูตัวอย่างการใช้โปรแกรม ผลลัพธ์แสดงดังต่อไปนี้
+```
+$ locate --help
+Usage: locate [OPTION]... [PATTERN]...
+Search for entries in a mlocate database.
+
+  -A, --all              only print entries that match all patterns
+  -b, --basename         match only the base name of path names
+  -c, --count            only print number of found entries
+  -d, --database DBPATH  use DBPATH instead of default database (which is
+                         /var/lib/mlocate/mlocate.db)
+  -e, --existing         only print entries for currently existing files
+  -L, --follow           follow trailing symbolic links when checking file
+                         existence (default)
+  -h, --help             print this help
+  -i, --ignore-case      ignore case distinctions when matching patterns
+  -l, --limit, -n LIMIT  limit output (or counting) to LIMIT entries
+  -m, --mmap             ignored, for backward compatibility
+  -P, --nofollow, -H     don't follow trailing symbolic links when checking file
+                         existence
+  -0, --null             separate entries with NUL on output
+  -S, --statistics       don't search for entries, print statistics about each
+                         used database
+  -q, --quiet            report no error messages about reading databases
+  -r, --regexp REGEXP    search for basic regexp REGEXP instead of patterns
+      --regex            patterns are extended regexps
+  -s, --stdio            ignored, for backward compatibility
+  -V, --version          print version information
+  -w, --wholename        match whole path name (default)
+
+Report bugs to mitr@redhat.com.
+```
+
+### การแสดงที่อยู่ของไฟล์และไดเรกทอรี
+
+* หากต้องการให้แสดงที่อยู่ของไฟล์ชื่อ `index.html` สามารถใช้คำสั่งดังต่อไปนี้
+```
+$ locate index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/soy/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/sparql/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/spreadsheet/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/sql/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/stex/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/stylus/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/swift/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/tcl/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/textile/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/tiddlywiki/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/tiki/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/toml/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/tornado/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/troff/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/ttcn/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/ttcn-cfg/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/turtle/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/twig/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/vb/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/vbscript/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/velocity/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/verilog/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/vhdl/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/xml/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/xquery/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/yaml/index.html
+/usr/share/webmin/filemin/unauthenticated/js/lib/codemirror/mode/z80/index.html
+/usr/share/webmin/inittab/help/index.html
+/usr/share/webmin/time/help/index.html
+/var/www/html/index.html
+```
+* โดยที่คำสั่ง `locate` จะค้นหาจากทั้งฮาร์ดดิส ซึ่งแตกต่างจากคำสั่ง `find` ที่จะเริ่มต้นค้นหาจากไดเรกทอรีปัจจุบัน
+
+### นับจำนวนของไฟล์หรือไดเรกทอรีที่ค้นพบ
+* คำสั่ง `locate` สามารถนับจำนวนของไฟล์หรือไดเรกทอรีที่ค้นพบโดยใช้ตัวเลือก (option) `-c` แสดงดังต่อไปนี้
+```
+$ locate -c index.html
+163
+```
+ผลลัพธ์ข้างต้นแสดงว่ามีไฟล์ `index.html` ทั้งสิ้น 163 ไฟล์
+
+## แสดงที่อยู่ของไฟล์และไดเรกทอรีโดยละทิ้ง (ignore) กรณีที่เป็นตัวอักษรตัวเล็กหรือตัวใหญ่
+* คำสั่ง `locate` สามารถค้นหาที่อยู่ของไฟล์และไดเรกทอรี โดยที่ชื่อสามารถเป็นได้ทั้งตัวเล็กหรือตัวใหญ่ (non-case sensitive) เช่น `index`, `INDEX` หรือ `Index` จะมีความหมายเดียวกัน โดยใช้ตัวเลือก `-i` หรือ `--ignore-case` ดังตัวอย่างต่อไปนี้
+
+```
+$ locate -i INDEX.html
+```
+* ดังนั้นผลลัพธ์ที่ได้จึงเหมือนกับผลลัพธ์ของคำสั่ง `locate index.html`
+
+## การกำหนดตัวเลือกที่มากกว่าหนึ่งตัว
+* คำสั่งต่าง ๆ อาจมีตัวเลือกให้เลือกเป็นจำนวนมาก ดังนั้นหากต้องการใช้ตัวเลือกมากกว่าหนึ่งตัวสามารถทำได้ดังต่อไปนี้
+```
+$ locate -ic Index.html
+163
+```
+* จากตัวอย่างข้างต้นเลือกใช้ตัวเลือกคือ `i` และ `c` ดังนั้นจึงสามารถรวมตัวเลือกไว้ด้วยกันเป็น `-ic` เป็นต้น
+* ดังนั้นคำสั่ง `locate -i -c Index.html` และ `locate -ic Index.html` จึงมีคำตอบเหมือนกัน
