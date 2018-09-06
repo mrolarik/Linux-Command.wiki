@@ -125,14 +125,63 @@ you have no web access, by sending email to <bug-findutils@gnu.org>.
 $ find -name index.html
 ./tmp1/index.html
 ./html/index.html
-``
+```
+
 หรือ
 ```
 $ find . -name index.html
 ./tmp1/index.html
 ./html/index.html
 ```
-ทั้งสองคำสั่ง `find -name index.html` และ `find . -name index.html` มีผลลัพธ์ที่เหมือนกัน ดังนั้นหากต้องการจะค้นหาไฟล์จากไดเรกทอรีปัจจุบันสามารถละทิ้งเครื่องหมาย `.` ได้
+
+* ทั้งสองคำสั่ง `find -name index.html` และ `find . -name index.html` มีผลลัพธ์ที่เหมือนกัน ดังนั้นหากต้องการจะค้นหาไฟล์จากไดเรกทอรีปัจจุบันสามารถละทิ้งเครื่องหมาย `.` ได้
+* ดังนั้น หากต้องการค้นหาไฟล์ `index.html` จากทั้งฮาร์ดดิส สามารถทำได้โดยใช้คำสั่งดังต่อไปนี้
+```
+$ find / -name index.html
+```
+
+ผลลัพธ์ที่ได้แสดงดังต่อไปนี้
+```
+find: ‘/proc/10902/fd’: Permission denied
+find: ‘/proc/10902/map_files’: Permission denied
+find: ‘/proc/10902/fdinfo’: Permission denied
+find: ‘/proc/10902/ns’: Permission denied
+find: ‘/proc/14908/task/14908/fd’: Permission denied
+find: ‘/proc/14908/task/14908/fdinfo’: Permission denied
+find: ‘/proc/14908/task/14908/ns’: Permission denied
+find: ‘/proc/14908/fd’: Permission denied
+find: ‘/proc/14908/map_files’: Permission denied
+find: ‘/proc/14908/fdinfo’: Permission denied
+find: ‘/proc/14908/ns’: Permission denied
+find: ‘/proc/15359/task/15359/fd’: Permission denied
+find: ‘/proc/15359/task/15359/fdinfo’: Permission denied
+find: ‘/proc/15359/task/15359/ns’: Permission denied
+find: ‘/proc/15359/fd’: Permission denied
+find: ‘/proc/15359/map_files’: Permission denied
+find: ‘/proc/15359/fdinfo’: Permission denied
+find: ‘/proc/15359/ns’: Permission denied
+find: ‘/proc/15360/task/15360/fd’: Permission denied
+```
+* จากผลลัพธ์ข้างต้น แสดงให้เห็นว่า `user` ไม่มีสิทธิ์ในการเข้าถึงข้อมูล ดังนั้นจะต้องใช้คำสั่ง `sudo` เข้ามาช่วยในการให้สิทธิ์การเข้าถึงข้อมูล ตัวอย่างคำสั่งแสดงดังต่อไปนี้
+
+```
+$ sudo find / -name index.html
+[sudo] password for kaveepoj: 
+/usr/share/apache2/default-site/index.html
+/usr/share/gtk-doc/html/totem/index.html
+/usr/share/transmission/web/index.html
+/usr/share/cups/doc-root/es/index.html
+/usr/share/cups/doc-root/ja/index.html
+/usr/share/cups/doc-root/ru/index.html
+/usr/share/cups/doc-root/de/index.html
+/usr/share/cups/doc-root/pt_BR/index.html
+/usr/share/cups/doc-root/index.html
+/usr/share/doc/doc-base/doc-base.html/index.html
+/usr/share/doc/dbconfig-common/dbapp-policy.html/index.html
+```
+
+* จากผลลัพธ์ข้างต้นแสดงให้เห็นถึงการค้นหาไฟล์ที่ชื่อ `index.html` ที่ค้นหาจากทั้งฮาร์สดิส
+
 
 
 
