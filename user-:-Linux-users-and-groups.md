@@ -169,6 +169,43 @@ kaveepoj pts/1    10.33.1.98       พ.09    3:19m  2.45s  2.45s -bash
 suwich   pts/2    10.33.1.98       10:26    1.00s  0.18s  0.00s w
 ```
 
+## passwd - คำสั่งสำหรับการเปลี่ยนรหัสผ่าน
+
+* จากตัวอย่างข้างต้น ผู้ดูแลระบบ (admin) เพิ่มผู้ใช้ชื่อ `suwich` ลงไปในระบบทั้งนี้อาจกำหนดรหัสผ่าน (password) เบื้องต้นไว้ก่อน จากนั้นเมื่อผู้ใช้ `suwich` ทำการล็อกอินเข้าสู่ระบบ และหากต้องการที่จะเปลี่ยนรหัสผ่าน ผู้ใช้สามารถเปลี่ยนได้ด้วยตัวเองด้วยคำสั่ง `passwd`
+```
+$ passwd
+Changing password for suwich.
+(current) UNIX password: 
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+```
+* ผลลัพธ์ข้างต้นแสดงให้เห็นว่าผู้ใช้ `suwich` ได้เปลี่ยนรหัสผ่านด้วยคำสั่ง `password` จากนั้นระบบจะให้กรอกรหัสผ่านเดิมเพื่อยืนยัน หากรหัสถูกต้องจะให้กรอกรหัสผ่านใหม่จำนวน 2 ครั้ง และหากไม่พบข้อผิดพลาดจะแสดงข้อความ `password updated successfully` ขึ้นมาแสดง
+
+* แต่ทั้งนี้หากรหัสผ่านใหม่ที่กรอกลงไปสั้นจนเกินไปจะมีข้อความเตือน ดังนั้น ให้เปลี่ยนรหัสผ่านที่ยาวขึ้น
+```
+$ passwd
+Changing password for suwich.
+(current) UNIX password: 
+Enter new UNIX password: 
+Retype new UNIX password: 
+You must choose a longer password
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+```
+
+* ในกรณีที่พิมพ์รหัสผ่านผิดตั้งแต่เริ่มต้นระบบจะแสดงข้อความเตือนดังนี้
+```
+$ passwd
+Changing password for suwich.
+(current) UNIX password: 
+passwd: Authentication token manipulation error
+passwd: password unchanged
+```
+
+
+
 
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
@@ -191,3 +228,8 @@ https://www.howtogeek.com/howto/ubuntu/see-which-groups-your-linux-user-belongs-
 ## permission
 * https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions
 * https://www.pluralsight.com/blog/it-ops/linux-file-permissions
+
+
+
+## รายละเอียดเพิ่มเติม
+* https://askubuntu.com/questions/345974/what-is-the-difference-between-adduser-and-useradd
