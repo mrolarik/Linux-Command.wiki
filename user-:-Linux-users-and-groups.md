@@ -103,9 +103,6 @@ kaveepoj pts/1        2018-09-05 09:40   .         27199 (10.33.1.98)
 suwich   pts/2        2018-09-07 10:26 00:12       27545 (10.33.1.98)
 ```
 
-
-https://www.linode.com/docs/tools-reference/linux-users-and-groups/
-
 ## users
 * ในระบบปฏิบัติการ Linux อนุญาตให้สามารถเพิ่มผู้ใช้งาน (`user`) เพื่อให้ล็อกอินเข้ามาใช้ระบบได้ ดังนั้นจึงได้มีคำสั่งสำหรับเพิ่ม `user` คือ `useradd` และ `adduser` โดยที่ `useradd` เป็นคำสั่งที่มาพร้อมกับระบบ Linux แต่คำสั่ง `adduser` เป็นภาษาเพิร์ล (perl script) ที่คอยสั่งให้ `useradd` ทำงานอยู่เบื้องหลัง
 * แต่ทั้งนี้คำสั่ง `adduser` ถูกออกแบบมาให้สามารถใช้งานได้ง่ายกว่า (user friendly) 
@@ -298,29 +295,6 @@ $ groups suwich
 suwich : suwich
 ```
 
-
-
-https://www.linode.com/docs/tools-reference/linux-users-and-groups/
-
-## adduser
-https://linux.die.net/man/8/adduser
-
-
-# check user
-getent passwd kaveepoj
-
-https://www.cyberciti.biz/faq/linux-check-existing-groups-users/
-
-https://serverfault.com/questions/208347/how-do-i-list-all-users-with-root
-
-# groups
-How to See Which Groups Your Linux User Account Belongs To
-https://www.howtogeek.com/howto/ubuntu/see-which-groups-your-linux-user-belongs-to/
-
-
-## permission
-* https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions
-* https://www.pluralsight.com/blog/it-ops/linux-file-permissions
 
 
 
