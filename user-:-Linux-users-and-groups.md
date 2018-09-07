@@ -150,8 +150,17 @@ Retype new UNIX password:
 passwd: password updated successfully
 ```
 
-* สุดท้าย
-
+* สุดท้ายให้กรอกรายละเอียดของผู้ใช้ และกด `enter` สุดท้ายเพื่อยืนยันความถูกต้องของข้อมูลให้กด `y` และกด `enter` เพื่อเพิ่มข้อมูลลงไปในระบบ
+```
+Enter the new value, or press ENTER for the default
+	Full Name []: 
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n] y
+```
+* เมื่อเพิ่มข้อมูลผู้ใช้ `suwich` ลงไปแล้ว ผู้ใช้งานสามารถล็อกอินเข้าสู่ระบบได้ทันที
 
 
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
