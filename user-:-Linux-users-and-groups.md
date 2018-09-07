@@ -1,5 +1,10 @@
+https://www.linode.com/docs/tools-reference/linux-users-and-groups/
+
 ## who am i
 whoami
+
+# users
+https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ## adduser
 https://linux.die.net/man/8/adduser
