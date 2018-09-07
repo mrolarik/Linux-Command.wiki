@@ -1,4 +1,92 @@
+## whoami 
+* `whoami` เป็นคำสั่งใช้แสดงรายชื่อผู้ใช้ (user) ที่กำลังทำงานอยู่ ณ ขณะนั้น แสดงดังตัวอย่างต่อไปนี้
+```
+$ whoami 
+kaveepoj
+```
+จากตัวอย่างข้างต้นเมื่อพิมพ์คำสั่ง `whoami` ระบบจะแสดงรายชื่อของ `user` ที่กำลังใช้ระบบอยู่ซึ่งก็คือ `kaveepoj`
+
+## who
+* `who` เป็นคำสั่งเพื่อใช้ตรวจสอบ `user` ที่กำลังเข้าใช้ระบบ แสดงดังตัวอย่างดังต่อไปนี้
+```
+$ who
+kaveepoj tty2         2018-08-11 11:48 (:1)
+kaveepoj pts/1        2018-09-05 09:40 (10.33.1.98)
+suwich   pts/2        2018-09-07 10:26 (10.33.1.98)
+```
+จากตัวอย่างแสดงให้เห็นว่ามี `user` จำนวน 2 คนที่เข้าใช้ระบบ ซึ่งประกอบด้วย `kaveepoj` และ `suwich` โดยระบบยังแสดงรายละเอียดของ `user` ในการเข้าสู่ระบบ เช่น วันเวลา และหมายเลขเครื่องที่ใช้ล็อกอิน (Login) เข้าสู่ระบบ
+
+* หากต้องการดูวิธีการใช้คำสั่งสามารถพิมพ์ `who --help` เพื่อดูตัวเลือกต่าง ๆ ดังนี้
+```
+$ who --help
+Usage: who [OPTION]... [ FILE | ARG1 ARG2 ]
+Print information about users who are currently logged in.
+
+  -a, --all         same as -b -d --login -p -r -t -T -u
+  -b, --boot        time of last system boot
+  -d, --dead        print dead processes
+  -H, --heading     print line of column headings
+      --ips         print ips instead of hostnames. with --lookup,
+                    canonicalizes based on stored IP, if available,
+                    rather than stored hostname
+  -l, --login       print system login processes
+      --lookup      attempt to canonicalize hostnames via DNS
+  -m                only hostname and user associated with stdin
+  -p, --process     print active processes spawned by init
+  -q, --count       all login names and number of users logged on
+  -r, --runlevel    print current runlevel
+  -s, --short       print only name, line, and time (default)
+  -t, --time        print last system clock change
+  -T, -w, --mesg    add user's message status as +, - or ?
+  -u, --users       list users logged in
+      --message     same as -T
+      --writable    same as -T
+      --help     display this help and exit
+      --version  output version information and exit
+
+If FILE is not specified, use /var/run/utmp.  /var/log/wtmp as FILE is common.
+If ARG1 ARG2 given, -m presumed: 'am i' or 'mom likes' are usual.
+
+GNU coreutils online help: <http://www.gnu.org/software/coreutils/>
+Full documentation at: <http://www.gnu.org/software/coreutils/who>
+or available locally via: info '(coreutils) who invocation'
+```
+### นับจำนวน user ที่เข้าใช้ระบบ
+* หากใช้เฉพาะคำสั่ง `who` จะแสดงรายชื่อผู้ login เข้าใช้ระบบทั้งหมด แต่หากต้องการใช้ระบบช่วยนับจำนวน สามารถทำได้ดังนี้ 
+```
+$ who --count
+kaveepoj kaveepoj suwich
+# users=3
+```
+นอกจากจะใช้ตัวเลือก `count` ก็ยังสามารถใช้ตัวเลือก `q` ซึ่งผลลัพธ์ที่ได้จะไม่แตกต่างกัน
+
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
+
+### ตรวจสอบวันเวลาที่เปิด (boot) ระบบครั้งล่าสุด
+* Linux สามารถตรวจสอบวันเวลาล่าสุดที่ทำการเปิดหรือ boot ระบบ โดยใช้คำสั่ง `who` และตามด้วยตัวเลือก `b` หรือ `boot` แสดงดังตัวอย่างต่อไปนี้
+```
+$ who -b
+         system boot  2018-08-11 11:29
+```
+จากตัวอย่างข้างต้น ระบบได้เปิดเครื่องมาตั้งแต่วันที่ 11 เดือนสิงหาคม 2018
+
+* หากต้องการให้แสดงชื่อของแต่ละคอลัมน์สามารถเพิ่มตัวเลือกในการแสดงผลโดยใช้ตัวเลือก `H` แสดงดังตัวอย่างต่อไปนี้
+```
+$ who -bH
+NAME     LINE         TIME                    PID COMMENT
+         system boot  2018-08-11 11:29
+```
+
+### แสดงรายชื่อของ user พร้อมกับชื่อของแต่ละคอลัมน์
+* การแสดงชื่อของ user ที่ล็อกอินเข้าสู่ระบบ โดยกำหนดให้แสดงชื่อของแต่ละคอลัมน์ (หัวตาราง) สามารถใช้ตัวเลือก `u` และ `H` ร่วมกัน แสดงดังตัวอย่างต่อไปนี้
+```
+$ who -uH
+NAME     LINE         TIME             IDLE          PID COMMENT
+kaveepoj tty2         2018-08-11 11:48  old         5678 (:1)
+kaveepoj pts/1        2018-09-05 09:40   .         27199 (10.33.1.98)
+suwich   pts/2        2018-09-07 10:26 00:12       27545 (10.33.1.98)
+```
+
 
 ## permission
 * https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions
@@ -7,7 +95,31 @@ https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 ## who am i
 whoami
 
-# users
+## users
+
+### adduser
+```
+$ sudo adduser suwich
+[sudo] password for kaveepoj: 
+Adding user `suwich' ...
+Adding new group `suwich' (1001) ...
+Adding new user `suwich' (1001) with group `suwich' ...
+Creating home directory `/home/suwich' ...
+Copying files from `/etc/skel' ...
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+Changing the user information for suwich
+Enter the new value, or press ENTER for the default
+	Full Name []: 
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n] y
+```
+
+
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ## adduser
