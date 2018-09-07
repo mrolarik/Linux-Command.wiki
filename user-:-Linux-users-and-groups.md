@@ -1,5 +1,7 @@
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
+## permission
+
 ## who am i
 whoami
 
