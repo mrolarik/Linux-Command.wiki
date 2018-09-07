@@ -109,8 +109,12 @@ suwich   pts/2        2018-09-07 10:26 00:12       27545 (10.33.1.98)
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ## users
+* ในระบบปฏิบัติการ Linux อนุญาตให้สามารถเพิ่มผู้ใช้งาน (`user`) เพื่อให้ล็อกอินเข้ามาใช้ระบบได้ ดังนั้นจึงได้มีคำสั่งสำหรับเพิ่ม `user` คือ `useradd` และ `adduser` โดยที่ `useradd` เป็นคำสั่งที่มาพร้อมกับระบบ Linux แต่คำสั่ง `adduser` เป็นภาษาเพิร์ล (perl script) ที่คอยสั่งให้ `useradd` ทำงานอยู่เบื้องหลัง
+* แต่ทั้งนี้คำสั่ง `adduser` ถูกออกแบบมาให้สามารถใช้งานได้ง่ายกว่า (user friendly) 
 
-### adduser
+### adduser - คำสั่งสำหรับการเพิ่มผู้ใช้งานในระบบ Linux
+
+* การเพิ่มผู้ใช้งานสามารถทำได้ดังตัวอย่างต่อไปนี้
 ```
 $ sudo adduser suwich
 [sudo] password for kaveepoj: 
@@ -131,6 +135,23 @@ Enter the new value, or press ENTER for the default
 	Other []: 
 Is the information correct? [Y/n] y
 ```
+
+* จากตัวอย่างข้างต้น ได้เพิ่มผู้ใช้งานชื่อ `suwich` ลงไปในระบบ Linux โดยระบบจะทำการสร้างโฮมไดเรกทอรี (home directory) ให้โดยอัตโนมัติ และทำการสร้างกลุ่ม (group) ใหม่ชื่อ `suwich` ขึ้นมาโดยอัตโนมัติ 
+```
+Adding new group `suwich' (1001) ...
+Adding new user `suwich' (1001) with group `suwich' ...
+Creating home directory `/home/suwich' ...
+```
+
+* จากนั้นระบบจะให้กรอกรหัสผ่าน (password) จำนวน 2 ครั้ง ซึ่งจะต้องกรอกให้ตรงกัน
+```
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+```
+
+* สุดท้าย
+
 
 
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
