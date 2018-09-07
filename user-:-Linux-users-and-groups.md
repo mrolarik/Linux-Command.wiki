@@ -59,6 +59,7 @@ GNU coreutils online help: <http://www.gnu.org/software/coreutils/>
 Full documentation at: <http://www.gnu.org/software/coreutils/who>
 or available locally via: info '(coreutils) who invocation'
 ```
+
 ### นับจำนวน user ที่เข้าใช้ระบบ
 * หากใช้เฉพาะคำสั่ง `who` จะแสดงรายชื่อผู้ login เข้าใช้ระบบทั้งหมด แต่หากต้องการใช้ระบบช่วยนับจำนวน สามารถทำได้ดังนี้ 
 ```
@@ -67,8 +68,6 @@ kaveepoj kaveepoj suwich
 # users=3
 ```
 นอกจากจะใช้ตัวเลือก `count` ก็ยังสามารถใช้ตัวเลือก `q` ซึ่งผลลัพธ์ที่ได้จะไม่แตกต่างกัน
-
-https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ### ตรวจสอบวันเวลาที่เปิด (boot) ระบบครั้งล่าสุด
 * Linux สามารถตรวจสอบวันเวลาล่าสุดที่ทำการเปิดหรือ boot ระบบ โดยใช้คำสั่ง `who` และตามด้วยตัวเลือก `b` หรือ `boot` แสดงดังตัวอย่างต่อไปนี้
@@ -94,6 +93,9 @@ kaveepoj tty2         2018-08-11 11:48  old         5678 (:1)
 kaveepoj pts/1        2018-09-05 09:40   .         27199 (10.33.1.98)
 suwich   pts/2        2018-09-07 10:26 00:12       27545 (10.33.1.98)
 ```
+
+
+https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ## users
 
