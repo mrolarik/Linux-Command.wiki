@@ -159,6 +159,15 @@ Enter the new value, or press ENTER for the default
 Is the information correct? [Y/n] y
 ```
 * เมื่อเพิ่มข้อมูลผู้ใช้ `suwich` ลงไปแล้ว ผู้ใช้งานสามารถล็อกอินเข้าสู่ระบบได้ทันที
+* สามารถตรวจสอบ `user` ที่เพิ่งทำการเพิ่มเข้าไปในระบบ โดยพิมพ์คำสั่งดังนี้
+```
+$ w 
+ 14:18:53 up 27 days,  2:48,  4 users,  load average: 1.20, 1.14, 1.11
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
+kaveepoj tty2     :1               11ส.ค.18 27days 18days 12.84s /opt/google/chrome/chrome --type=utility --field-trial-handle=6149525672906926062,4008406365373249258,131072 --lang=e
+kaveepoj pts/1    10.33.1.98       พ.09    3:19m  2.45s  2.45s -bash
+suwich   pts/2    10.33.1.98       10:26    1.00s  0.18s  0.00s w
+```
 
 
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
