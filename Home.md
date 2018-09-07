@@ -10,6 +10,7 @@ Welcome to the Linux-Command wiki!
 * [grep and pipe (|)]()
 * [rsync]()
 * [user - Linux users and groups](https://github.com/mrolarik/Linux-Command/wiki/user-:-Linux-users-and-groups)
+* [user - remove user account and group](https://github.com/mrolarik/Linux-Command/wiki/User-:-Remove-user-account-and-group)
 * [password]()
 * [chmod]()
 
