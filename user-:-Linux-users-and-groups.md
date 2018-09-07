@@ -294,6 +294,48 @@ Done.
 $ groups suwich
 suwich : suwich
 ```
+### ลบผู้ใช้งาน (remove user)
+
+* หากต้องการลบผู้ใช้ (user) ออกจาก Linux สามารถทำได้โดยใช้คำสั่ง `userdel` โดยมีตัวเลือกให้เลือกใช้ดังต่อไปนี้
+```
+$ userdel --help
+Usage: userdel [options] LOGIN
+
+Options:
+  -f, --force                   force removal of files,
+                                even if not owned by user
+  -h, --help                    display this help message and exit
+  -r, --remove                  remove home directory and mail spool
+  -R, --root CHROOT_DIR         directory to chroot into
+  -Z, --selinux-user            remove any SELinux user mapping for the user
+```
+* ในกรณีนี้ จะทำการสร้างผู้ใช้ชื่อ `alex` เพื่อนำมาใช้สำหรับการทดสอบการลบผู้ใช้ ดังนั้น การเพิ่มข้อมูลผู้ใช้ `alex` สามารถทำได้ตามคำสั่งต่อไปนี้
+```
+$ sudo adduser alex
+[sudo] password for kaveepoj: 
+Adding user `alex' ...
+Adding new group `alex' (1003) ...
+Adding new user `alex' (1002) with group `alex' ...
+Creating home directory `/home/alex' ...
+Copying files from `/etc/skel' ...
+Enter new UNIX password: 
+Retype new UNIX password: 
+passwd: password updated successfully
+Changing the user information for alex
+Enter the new value, or press ENTER for the default
+	Full Name []: 
+	Room Number []: 
+	Work Phone []: 
+	Home Phone []: 
+	Other []: 
+Is the information correct? [Y/n] y
+```
+
+* จากนั้นสามารถลบผู้ใช้ชื่อ `alex` ดังคำสั่งต่อไปนี้
+```
+$ sudo userdel alex
+```
+
 
 ## กลุ่ม (group)
 
