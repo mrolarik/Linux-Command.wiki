@@ -180,6 +180,7 @@ Enter new UNIX password:
 Retype new UNIX password: 
 passwd: password updated successfully
 ```
+
 * ผลลัพธ์ข้างต้นแสดงให้เห็นว่าผู้ใช้ `suwich` ได้เปลี่ยนรหัสผ่านด้วยคำสั่ง `password` จากนั้นระบบจะให้กรอกรหัสผ่านเดิมเพื่อยืนยัน หากรหัสถูกต้องจะให้กรอกรหัสผ่านใหม่จำนวน 2 ครั้ง และหากไม่พบข้อผิดพลาดจะแสดงข้อความ `password updated successfully` ขึ้นมาแสดง
 
 * แต่ทั้งนี้หากรหัสผ่านใหม่ที่กรอกลงไปสั้นจนเกินไปจะมีข้อความเตือน ดังนั้น ให้เปลี่ยนรหัสผ่านที่ยาวขึ้น
@@ -203,6 +204,54 @@ Changing password for suwich.
 passwd: Authentication token manipulation error
 passwd: password unchanged
 ```
+
+## ตรวจสอบผู้ใช้งานในระบบ (existing user)
+
+* การตรวจสอบผู้ใช้งานที่มีอยู่ในระบบ Linux สามารถทำได้โดยใช้คำสั่งดังต่อไปนี้
+```
+$ getent passwd kaveepoj
+kaveepoj:x:1000:1000:kaveepoj,,,:/home/kaveepoj:/bin/bash
+
+$ getent passwd suwich
+suwich:x:1001:1001:,,,:/home/suwich:/bin/bash
+```
+
+* หากมีรายชื่อผู้ใช้งานอยู่ในระบบ ระบบจะแสดงรายละเอียดของผู้ใช้งานให้ทราบ จากตัวอย่างข้างต้นผู้ใช้ `kaveepoj` อยู่ในกลุ่ม (`group`) `1000` และผู้ใช้ `suwich` อยู่ในกลุ่ม `1001`
+* หากไม่มีรายชื่อผู้ใช้งานอยู่ในระบบ ระบบก็จะไม่แสดงรายข้อมูลใด ๆ ออกมา
+
+## ตรวจสอบกลุ่ม (group) ของผู้ใช้งานในระบบ
+
+* การตรวจสอบกลุ่มของผู้ใช้งานระบบสามารถทำได้โดยใช้คำสั่งดังต่อไปนี้
+```
+$ getent group kaveepoj
+kaveepoj:x:1000:
+
+$ getent group suwich
+suwich:x:1001:
+```
+
+* จากตัวอย่างข้างต้นแสดงให้เห็นว่าผู้ใช้ `kaveepoj` อยู่ในกลุ่ม `1000` และ `suwich`อยู่ในกลุ่ม `1001`
+
+
+## ตรวจสอบ `id` ของผู้ใช้งานในระบบ
+
+* นอกจากจะตรวจสอบรายชื่อและกลุ่มของผู้ใช้ระบบด้วยคำสั่ง `getent` ยังสามารถใช้คำสั่ง `id` ในการตรวจสอบได้เช่นเดียวกัน การตรวจสอบแสดงดังตัวอย่างต่อไปนี้
+```
+$ id kaveepoj
+uid=1000(kaveepoj) gid=1000(kaveepoj) groups=1000(kaveepoj),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),118(lpadmin),128(sambashare),999(docker)
+
+$ id suwich
+uid=1001(suwich) gid=1001(suwich) groups=1001(suwich)
+```
+* จากตัวอย่าง ผู้ใช้ `kaveepoj` มี `uid` หรือ `user id` คือ `1000` และอยู่ใน `gid` หรือ `group id` คือ `1000` 
+* และผู้ใช้ `suwich` มี `uid` คือ `1001` และ `gid` คือ `1001`
+
+ทั้งนี้ หากไม่มี `user` อยู่ในระบบจะแสดงผลลัพธ์ดังต่อไปนี้
+```
+$ id olarik
+id: ‘olarik’: no such user
+```
+
 
 
 
