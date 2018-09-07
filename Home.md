@@ -6,7 +6,7 @@ Welcome to the Linux-Command wiki!
 * [rm & rmdir - remove files and directories](https://github.com/mrolarik/Linux-Command/wiki/rm-&-rmdir-:-remove-file-and-directory)
 * [ping](https://github.com/mrolarik/Linux-Command/wiki/Ping)
 * [top - show current process running](https://github.com/mrolarik/Linux-Command/wiki/Top-:-Show-Current-Running-Process)
-* [find & locate]()
+* [find & locate - locating files on Linux](https://github.com/mrolarik/Linux-Command/wiki/find-&-locate-:-locating-files-on-Linux)
 * [grep and pipe (|)]()
 * [chmod]()
 * [rsync]()
