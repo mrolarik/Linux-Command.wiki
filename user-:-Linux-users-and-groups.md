@@ -333,7 +333,7 @@ Is the information correct? [Y/n] y
 * เมื่อเพิ่มผู้ใช้ `alex` เสร็จเรียบร้อยสามารถตรวจสอบข้อมูลของผู้ใช้โดยพิมพ์คำสั่ง ดังต่อไปนี้
 ```
 $ cat /etc/passwd | gred alex
-alex:x:1003:,,,:/home/alex:/bin/bash
+alex:x:1003:1003:,,,:/home/alex:/bin/bash
 ```
 จากผลลัพธ์แสดงให้เห็นว่าผู้ใช้ `alex` ที่เพิ่มเข้าไปอยู่ในกลุ่ม `gid` ที่ `1003`
 
