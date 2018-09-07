@@ -232,6 +232,15 @@ suwich:x:1001:
 
 * จากตัวอย่างข้างต้นแสดงให้เห็นว่าผู้ใช้ `kaveepoj` อยู่ในกลุ่ม `1000` และ `suwich`อยู่ในกลุ่ม `1001`
 
+* นอกจากคำสั่ง `getent group` ยังสามารถใช้คำสั่ง `groups` เพื่อตรวจสอบกลุ่มของผู้ใช้ได้เช่นเดียวกัน แสดงดังตัวอย่างต่อไปนี้
+```
+$ groups kaveepoj
+kaveepoj : kaveepoj adm cdrom sudo dip plugdev lpadmin sambashare docker
+
+$ groups suwich
+suwich : suwich
+```
+* จากตัวอย่างแสดงให้เห็นว่าผู้ใช้ `kaveepoj` อยู่ในกลุ่มหลายกลุ่ม ได้แก่ `kaveepoj, adm, cdrom, sudo, dip และ lpadmin` เป็นต้น สำหรับผู้ใช้ `suwich` อยู่ในกลุ่ม `suwich` เท่านั้น
 
 ## ตรวจสอบ `id` ของผู้ใช้งานในระบบ
 
@@ -252,7 +261,42 @@ $ id olarik
 id: ‘olarik’: no such user
 ```
 
+## เพิ่มผู้ใช้งานเข้าไปในกลุ่ม (group)
 
+* ระบบ Linux อนุญาตให้ผู้ใช้งานสามารถอยู่ได้หลายกลุ่ม ตัวอย่างต่อไปนี้
+```
+$ sudo adduser suwich docker
+[sudo] password for kaveepoj: 
+Adding user `suwich' to group `docker' ...
+Adding user suwich to group docker
+Done.
+```
+* จากตัวอย่างข้างต้น ได้เพิ่มผู้ใช้ `suwich` ให้เข้าอยู่ในกลุ่ม `docker` 
+* จากนั้นใช้คำสั่ง `groups` สำหรับตรวจสอบ ดังตัวอย่างต่อไปนี้ 
+```
+$ groups suwich
+suwich : suwich docker
+```
+* ผลลัพธ์แสดงให้เห็นว่าผู้ใช้ `suwich` อยู่ในกลุ่ม 2 กลุ่มคือ `suwich และ docker` 
+
+## ลบผู้ใช้งานออกจากกลุ่ม 
+* การลบผู้ใช้งานออกจากกลุ่ม (group) สามารถทำได้โดยใช้คำสั่ง `delsuer` 
+
+```
+$ deluser suwich docker
+/usr/sbin/deluser: Only root may remove a user or group from the system.
+```
+* จากตัวอย่างข้างต้น เกิดข้อผิดพลาดในการลบผู้ใช้งานออกจากกลุ่มเนื่องจากระบบต้องการใช้สิทธิ์ของ `root` เท่านั้นในการลบ ดังนั้นต้องใช้คำสั่ง `sudo` เพื่อใช้สิทธิ์ของ `root` ในการลบ แสดงดังตัวอย่างต่อไปนี้
+```
+$ sudo deluser suwich docker
+Removing user `suwich' from group `docker' ...
+Done.
+```
+* เมื่อลบผู้ใช้งาน `suwich` ออกจากกลุ่ม `docker` จากนั้นสามารถตรวจสอบความถูกต้อง ดังตัวอย่างต่อไปนี้
+```
+$ groups suwich
+suwich : suwich
+```
 
 
 
