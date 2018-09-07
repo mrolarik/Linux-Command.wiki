@@ -352,7 +352,21 @@ $ locate -c index.html
 ```
 ผลลัพธ์ข้างต้นแสดงว่ามีไฟล์ `index.html` ทั้งสิ้น 163 ไฟล์
 
-## แสดงที่อยู่ของไฟล์และไดเรกทอรีโดยละทิ้ง (ignore) กรณีที่เป็นตัวอักษรตัวเล็กหรือตัวใหญ่
+### กำหนดจำนวนของผลลัพธ์จากการค้นหา
+* คำสั่ง `locate` สามารถกำหนดให้แสดงจำนวนของผลลัพธ์ที่ได้จากการค้นหาโดยใช้ตัวเลือก `n` ตัวอย่างเช่น
+```
+$ locate -n 5 index.html
+/home/kaveepoj/.config/google-chrome/Default/Extensions/pkedcjkdefgpdelpbcmbmeomcjbeemfm/6518.129.0.1_0/cast_setup/index.html
+/home/kaveepoj/Desktop/linux_ws/html/index.html
+/home/kaveepoj/Desktop/linux_ws/tmp1/index.html
+/home/kaveepoj/snap/chromium/396/.config/chromium/Default/Extensions/pkedcjkdefgpdelpbcmbmeomcjbeemfm/6417.1211.0.0_0/cast_setup/index.html
+/home/kaveepoj/snap/chromium/412/.config/chromium/Default/Extensions/pkedcjkdefgpdelpbcmbmeomcjbeemfm/6417.1211.0.0_0/cast_setup/index.html
+```
+จากตัวอย่างข้างต้น กำหนดให้ตัวเลือก `n` เป็น `-n 5` ซึ่งทำให้แสดงผลลัพธ์จากการค้นหาจำนวน 5 ผลลัพธ์
+
+
+### แสดงที่อยู่ของไฟล์โดยไม่สนใจตัวอักษร (ignore) กรณีที่เป็นตัวอักษรตัวเล็กหรือตัวใหญ่
+
 * คำสั่ง `locate` สามารถค้นหาที่อยู่ของไฟล์ โดยที่ชื่อสามารถเป็นได้ทั้งตัวเล็กหรือตัวใหญ่ (non-case sensitive) เช่น `index`, `INDEX` หรือ `Index` จะมีความหมายเดียวกัน โดยใช้ตัวเลือก `-i` หรือ `--ignore-case` ดังตัวอย่างต่อไปนี้
 
 ```
@@ -360,7 +374,7 @@ $ locate -i INDEX.html
 ```
 * ดังนั้นผลลัพธ์ที่ได้จึงเหมือนกับผลลัพธ์ของคำสั่ง `locate index.html`
 
-## การกำหนดตัวเลือกที่มากกว่าหนึ่งตัว
+### การกำหนดตัวเลือกที่มากกว่าหนึ่งตัว
 * คำสั่งต่าง ๆ อาจมีตัวเลือกให้เลือกเป็นจำนวนมาก ดังนั้นหากต้องการใช้ตัวเลือกมากกว่าหนึ่งตัวสามารถทำได้ดังต่อไปนี้
 ```
 $ locate -ic Index.html
