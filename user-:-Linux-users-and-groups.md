@@ -1,7 +1,8 @@
 https://www.linode.com/docs/tools-reference/linux-users-and-groups/
 
 ## permission
-https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions
+* https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions
+* https://www.pluralsight.com/blog/it-ops/linux-file-permissions
 
 ## who am i
 whoami
