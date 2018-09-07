@@ -3,7 +3,7 @@ Welcome to the Linux-Command wiki!
 * [tree](https://github.com/mrolarik/Linux-Command/wiki/tree)
 * [cp - copy files and directories](https://github.com/mrolarik/Linux-Command/wiki/cp-:-copy-files-and-directories)
 * [mv - move files and directories](https://github.com/mrolarik/Linux-Command/wiki/mv-:-move-files-and-directories)
-* [rm & rmdir - remove files and directories](https://github.com/mrolarik/Linux-Command/wiki/rm-&-rmdir-:-remove-file-and-directory)
+* [rm & rmdir - remove files and directories](https://github.com/mrolarik/Linux-Command/wiki/rm-&-rmdir-:-remove-files-and-directories)
 * [ping](https://github.com/mrolarik/Linux-Command/wiki/Ping)
 * [top - show current process running](https://github.com/mrolarik/Linux-Command/wiki/Top-:-Show-Current-Running-Process)
 * [find & locate - locating files on Linux](https://github.com/mrolarik/Linux-Command/wiki/find-&-locate-:-locating-files-on-Linux)
