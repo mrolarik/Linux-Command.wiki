@@ -119,10 +119,68 @@ lo        Link encap:Local Loopback
 
 
 ### การคัดลอกข้อมูลจาก `client` ไปยัง `server`
-* ในกรณีนี้จะทำก
+* ในกรณีนี้จะคัดลอกข้อมูลไปไว้ยังเครื่อง `server` โดยนำไปเก็บไว้ที่ตำแหน่ง `/home/ros/Desktop/linux_ws`
+* โดยข้อมูลที่จะคัดลอกจากเครื่อง `client` คือข้อมูลที่อยู่ในไดเรกทอรี `IoTtweet` ซึ่งประกอบด้วย 4 ไฟล์ `IoTtweet.py, README.md, simple_read_cpu_temp.py และ WriteDashboard.py`
+```
+.
+├── IoTtweet
+│   ├── IoTtweet.py
+│   ├── README.md
+│   ├── simple_read_cpu_temp.py
+│   └── WriteDashboard.py
+└── 
 
+1 directory, 4 files
+```
 
+* คำสั่ง `rsync` ที่ใช้ในการคัดลอกข้อมูล แสดงดังต่อไปนี้
+```
+$ rsync -v IoTtweet/* ros@192.168.1.55:Desktop/linux_ws/IoTtweetRPi
+ros@192.168.1.55's password: 
+created directory Desktop/linux_ws/IoTtweetRPi
+IoTtweet.py
+README.md
+WriteDashboard.py
+simple_read_cpu_temp.py
 
+sent 2,688 bytes  received 143 bytes  1,132.40 bytes/sec
+total size is 2,388  speedup is 0.84
+```
+
+จากคำสั่งข้างต้น สามารถอธิบายได้ดังนี้
+* `rsync -v` หรือ `verbose` หมายถึงให้แสดงสถานะในการคัดลอกข้อมูล ระบบจึงแสดงให้เห็นชื่อไฟล์ที่คัดลอก และข้อมูลต่าง ๆ ที่จำเป็น
+* `IoTtweet/*` หมายถึง คัดลอกข้อมูลทั้งหมด (*) ที่อยู่ในไดเรกทอรี `IoTtweet` 
+* `ros@192.168.1.55` ซึ่ง `ros` หมายถึงชื่อของผู้ใช้ (user) ของเครื่องหมายเลข `192.168.1.55` ซึ่งเป็นเครื่อง server
+* `:Desktop/linux_ws/IoTtweetRPi` หมายถึงให้คัดลอกไปไว้ในไดเรกทอรี `Desktop/linux_ws/IoTtweetRPi` ซึ่งไดเรกทอรีชื่อ `IoTtweetRPi` เป็นไดเรกทอรีที่สร้างขึ้นมาใหม่เพื่อเก็บข้อมูลที่คัดลอกมาจากเครื่อง client`
+
+ดังนั้น เมื่อกดปุ่ม `enter` จะปรากฎข้อความดังต่อไปนี้
+```
+ros@192.168.1.55's password: 
+```
+จากข้อความดังกล่าวให้พิมพ์รหัสผ่านของเครื่อง `server` แล้วกดปุ่ม `enter` อีกครั้ง ระบบจึงจะคัดลอกข้อมูลแล้วส่งไปยังเครื่อง server
+
+### ตรวจสอบไฟล์จากเครื่อง `server`
+
+เมื่อคัดลอกข้อมูลด้วยคำสั่ง `rsync` จากนั้นสามารถตรวจสอบผลลัพธ์ก็คือไฟล์ที่ถูกส่งมาจากเครื่อง `client` ดังนี้
+* จากตัวอย่าง ให้เข้าไปยังไดเรกทอรี `/home/ros/Desktop/linux_ws` ด้วยคำสั่ง
+```
+$ cd /home/ros/Desktop/linux_ws
+```
+
+* ต่อจากนั้นให้พิมพ์คำสั่ง `tree` เพื่อดูข้อมูล
+```
+$ tree
+.
+└── IoTtweetRPi
+    ├── IoTtweet.py
+    ├── README.md
+    ├── simple_read_cpu_temp.py
+    └── WriteDashboard.py
+
+1 directory, 4 files
+```
+
+* จากผลลัพธ์ข้างต้น แสดงให้เห็นว่าไฟล์ทั้งหมด 4 ไฟล์ ถูกส่งมาจากเครื่อง `client` เป็นที่เรียบร้อย
 
 
 
