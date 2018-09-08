@@ -248,6 +248,9 @@ total size is 23  speedup is 0.16
 
 * สุดท้ายแล้วตรวจสอบไฟล์ที่คัดลอกมาจากเครื่อง server ด้วยคำสั่งดังต่อไปนี้
 ```
+$ pwd
+/home/mrolarik/Desktop/ws/linux_ws
+
 $ tree
 .
 ├── encode-decode.py
