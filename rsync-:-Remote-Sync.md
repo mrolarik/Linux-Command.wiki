@@ -128,7 +128,6 @@ lo        Link encap:Local Loopback
 │   ├── README.md
 │   ├── simple_read_cpu_temp.py
 │   └── WriteDashboard.py
-└── 
 
 1 directory, 4 files
 ```
