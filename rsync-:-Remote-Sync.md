@@ -57,9 +57,10 @@ rsync [OPTION]... SRC [SRC]... DEST
 * SRC หมายถึง source คือข้อมูลที่จะคัดลอกจากต้นทาง
 * DEST หมายถึง Destination คือที่อยู่ปลายทางที่จะใช้จัดเก็บข้อมูล
 
-## ตัวอย่างการใช้คำสั่ง `rsync`
-
+## ตัวอย่างการใช้คำสั่ง `rsync` เพื่อส่งข้อมูลจากเครื่องลูกข่ายไปยังเครื่องแม่ข่าย
 * ตัวอย่างต่อไปนี้จะทดสอบการส่งข้อมูลจากเครื่องลูกข่าย (client) ไปยังเครื่องแม่ข่าย (server) โดยใช้คำสั่ง `rsync`
+
+### โครงสร้างไฟล์และไดเรกทอรีเครื่อง `client`
 * แสดงโครงสร้างของไฟล์ในเครื่อง client ด้วยคำสั่ง `tree`
 ```
 $ tree
@@ -76,6 +77,7 @@ $ tree
 1 directory, 7 files
 ```
 
+### ที่อยู่ และโครงสร้างไฟล์และไดเรกทอรีเครื่อง `server`
 * แสดงที่อยู่ของเครื่อง Server ที่ต้องการจะคัดลอกข้อมูลมาเก็บไว้ ด้วยคำสั่ง `pwd`
 ```
 $ pwd
@@ -90,7 +92,34 @@ $ tree
 ```
 * ผลลัพธ์แสดงให้เห็นว่าในไดเรกทอรี `linux_ws` ไม่มีไฟล์หรือไดเรกทอรีใดปรากฎอยู่
 
+### หมายเลข `ip address` ของเครื่อง `server`
+* สำหรับการคัดลอกข้อมูลจากเครื่อง client ไปยังเครื่อง server จะต้องรู้หมายเลข `ip address` ของเครื่อง server เสียก่อน
+* คำสั่งสำหรับการตรวจสอบหมายเลข `ip address` สามารถใช้คำสั่ง `ifconfig` โดยจะต้องเปิด `terminal` จากเครื่อง server และพิมพ์คำสั่งนี้เพื่อตรวจสอบ
+```
+$ ifconfig
+enp0s3    Link encap:Ethernet  HWaddr 08:00:27:82:a5:b9  
+          inet addr:192.168.1.55  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet6 addr: fe80::377c:ff5f:23d4:cd4c/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:50663 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:17021 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:64776577 (64.7 MB)  TX bytes:1277059 (1.2 MB)
 
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:397 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:397 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:33518 (33.5 KB)  TX bytes:33518 (33.5 KB)
+```
+* จากตัวอย่างหมายเลข `ip address` ของเครื่อง server คือหมายเลข `192.168.1.55`
+
+
+### การคัดลอกข้อมูลจาก `client` ไปยัง `server`
+* ในกรณีนี้จะทำก
 
 
 
