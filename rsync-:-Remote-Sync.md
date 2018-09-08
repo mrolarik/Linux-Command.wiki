@@ -57,10 +57,38 @@ rsync [OPTION]... SRC [SRC]... DEST
 * SRC หมายถึง source คือข้อมูลที่จะคัดลอกจากต้นทาง
 * DEST หมายถึง Destination คือที่อยู่ปลายทางที่จะใช้จัดเก็บข้อมูล
 
-* ตัวอย่างต่อไปนี้
+## ตัวอย่างการใช้คำสั่ง `rsync`
 
+* ตัวอย่างต่อไปนี้จะทดสอบการส่งข้อมูลจากเครื่องลูกข่าย (client) ไปยังเครื่องแม่ข่าย (server) โดยใช้คำสั่ง `rsync`
+* แสดงโครงสร้างของไฟล์ในเครื่อง client ด้วยคำสั่ง `tree`
+```
+$ tree
+.
+├── IoTtweet
+│   ├── IoTtweet.py
+│   ├── README.md
+│   ├── simple_read_cpu_temp.py
+│   └── WriteDashboard.py
+├── iottweet_cpu_temp.py
+├── iottweet_lscpu.py
+└── IoTtweet.py
 
+1 directory, 7 files
+```
 
+* แสดงที่อยู่ของเครื่อง Server ที่ต้องการจะคัดลอกข้อมูลมาเก็บไว้ ด้วยคำสั่ง `pwd`
+```
+$ pwd
+/home/ros/Desktop/linux_ws
+```
+* จากตัวอย่างต้องการเก็บข้อมูลไว้ที่ไดเรกทอรี `linux_ws` ซึ่งอยู่ในไดเรกทอรี `/home/ros/Desktop` ตามลำดับ และเมื่อดูโครงสร้างของไดเรกทอรี `linux_ws` พบว่าไม่มีทั้งไฟล์และไดเรกทอรี
+```
+$ tree
+.
+
+0 directories, 0 files
+```
+* ผลลัพธ์แสดงให้เห็นว่าในไดเรกทอรี `linux_ws` ไม่มีไฟล์หรือไดเรกทอรีใดปรากฎอยู่
 
 
 
