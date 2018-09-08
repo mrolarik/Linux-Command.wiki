@@ -185,9 +185,85 @@ $ tree
 * ดังนั้น ข้อมูลที่อยู่ในไดเรกทอรี `IoTtweet` จากเครื่อง client จะถูกคัดลอกไปยังเครื่อง server โดยเก็บไว้ในไดเรกทอรี `IoTtweetRPi` โดยอยู่ในตำแหน่ง `/home/ros/Desktop/linux_ws/IoTtweetRPi` ตามที่ได้กำหนดไว้ในคำสั่ง
 
 
+## ตัวอย่างการใช้คำสั่ง rsync เพื่อส่งข้อมูลจากเครื่องแม่ข่ายไปยังเครื่องลูกข่าย
 
+* ในกรณีที่จะคัดลอกข้อมูลจากเครื่องแม่ข่าย (server) ผู้ใช้งานจะต้องรู้ชื่อและตำแหน่งของไฟล์ที่แน่นอนเสียก่อน ดังนั้น ให้เปิด terminal ที่เครื่อง `server` และไปยังตำแหน่งของไฟล์ที่ต้องการคัดลอก
+```
+$ pwd
+/home/ros/Desktop/linux_ws
+```
+* จากตัวอย่างข้างต้นใช้คำสั่ง `pwd` เพื่อแสดงตำแหน่งที่ต้องการคัดลอกข้อมูล
+* จากนั้นพิมพ์คำสั่ง `tree` เพื่อตรวจสอบไฟล์ที่อยู่ในไดเรกทอรี `linux_ws` ผลลัพธ์ดังตัวอย่างต่อไปนี้
+```
+$ tree
+.
+├── encode-decode.py
+└── IoTtweetRPi
+    ├── IoTtweet.py
+    ├── README.md
+    ├── simple_read_cpu_temp.py
+    └── WriteDashboard.py
 
+1 directory, 5 files
 
+```
+* ในตัวอย่างนี้ จะคัดลอกไฟล์ชื่อ `encode-decode.py` ไปยังเครื่องลูกข่าย `client` โดยจะนำไปเก็บไว้ที่ตำแหน่ง ดังนี้
+```
+$ pwd
+/home/mrolarik/Desktop/ws/linux_ws
+```
+
+* ดังนั้นสามารถใช้คำสั่งดังต่อไปนี้ในการคัดลอกไฟล์จากเครื่อง `server` มายังเครื่อง `client`
+```
+$ rsync -v --progress ros@192.168.1.55:/home/ros/Desktop/linux_ws/encode-decode.py .
+ros@192.168.1.55's password: 
+encode-decode.py
+             23 100%   22.46kB/s    0:00:00 (xfr#1, to-chk=0/1)
+
+sent 43 bytes  received 117 bytes  64.00 bytes/sec
+total size is 23  speedup is 0.14
+```
+
+จากตัวอย่างข้างต้น อธิบายได้ดังต่อไปนี้
+* `-v --progress` หมายถึง ให้แสดงรายการคัดลอกข้อมูลจากเครื่อง `server` มายังเครื่อง `client`
+* `ros@192.168.1.55` หมายถึง หมายเลข ip address ของเครื่อง `server` โดยใช้สิทธิ์ของผู้ใช้ระบบชื่อ `ros`
+* `/home/ros/Desktop/linux_ws/encode-decode.py` หมายถึง ต้องการคัดลอกไฟล์ `encode-decode.py` ที่อยู่ในตำแหน่ง ``/home/ros/Desktop/linux_ws/`
+* `.` หมายถึง ตำแหน่งของไดเรกทอรีปัจจุบัน
+
+ดังนั้น เมื่อกดปุ่ม `enter` ระบบจะให้ป้อนรหัสผ่านของผู้ใช้ชื่อ `ros` ที่อยู่ที่เครื่อง `server` หมายเลข `192.168.1.55` จากนั้นก็จะแสดงข้อความการคัดลอกข้อมูล ดังตัวอย่างข้างต้น
+
+* การคัดลอกข้อมูลนอกจากจะใช้เครื่องหมาย `.` หรือ `full stop` แทนไดเรกทอรีปัจจุบัน ยังสามารถอ้างอิงไปยังตำแหน่งที่ต้องการจัดเก็บได้โดยตรง เช่น
+
+```
+$ rsync -v --progress ros@192.168.1.55:/home/ros/Desktop/linux_ws/encode-decode.py /home/mrolarik/Desktop/ws/linux_ws/
+ros@192.168.1.55's password: 
+encode-decode.py
+             23 100%   22.46kB/s    0:00:00 (xfr#1, to-chk=0/1)
+
+sent 49 bytes  received 94 bytes  57.20 bytes/sec
+total size is 23  speedup is 0.16
+```
+
+จากตัวอย่าง ตำแหน่งที่จัดเก็บข้อมูลคือ `/home/mrolarik/Desktop/ws/linux_ws/`
+
+* สุดท้ายแล้วตรวจสอบไฟล์ที่คัดลอกมาจากเครื่อง server ด้วยคำสั่งดังต่อไปนี้
+```
+$ tree
+.
+├── encode-decode.py
+├── IoTtweet
+│   ├── IoTtweet.py
+│   ├── README.md
+│   ├── simple_read_cpu_temp.py
+│   └── WriteDashboard.py
+├── iottweet_cpu_temp.py
+├── iottweet_lscpu.py
+└── IoTtweet.py
+
+1 directory, 8 files
+```
+
+* จากตัวอย่างแสดงให้เห็นว่าไฟล์ `encode-decode.py` ถูกจัดเก็บในไดเรกทอรี `/home/mrolarik/Desktop/ws/linux_ws/` เป็นที่เรียบร้อย
 
 ### รายละเอียดเพิ่มเติม
 * https://www.tecmint.com/rsync-local-remote-file-synchronization-commands/
