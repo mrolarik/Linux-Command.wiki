@@ -268,5 +268,64 @@ $ tree
 
 * จากตัวอย่างแสดงให้เห็นว่าไฟล์ `encode-decode.py` ถูกจัดเก็บในไดเรกทอรี `/home/mrolarik/Desktop/ws/linux_ws/` เป็นที่เรียบร้อย
 
+## ตัวอย่างการใช้คำสั่ง rsync เพื่อส่งข้อมูลภายในเครื่องเดียวกัน
+
+* คำสั่ง `rsync` นอกจากสามารถคัดลอกข้อมูลเพื่อส่งไปยังเครื่องอื่น ๆ หรือรับข้อมูลที่ส่งมาจากเครื่องอื่น ทั้งนี้ ยังสามารถคัดลอกข้อมูลภายในเครื่องเดียวกันได้ด้วย
+* ในกรณีนี้ ทดสอบด้วยการสร้างไดเรกทอรีชื่อ `bk` มาเพื่อใช้เก็บข้อมูลที่จะทำการคัดลอก โดยใช้คำสั่งดังต่อไปนี้
+```
+$ mkdir bk
+```
+
+* จากนั้นพิมพ์คำสั่ง `tree` เพื่อดูโครงสร้างของไฟล์และโดเรกทอรี
+```
+$ tree
+.
+├── bk
+├── encode-decode.py
+└── IoTtweetRPi
+    ├── IoTtweet.py
+    ├── README.md
+    ├── simple_read_cpu_temp.py
+    └── WriteDashboard.py
+
+2 directories, 5 files
+```
+
+* ขั้นตอนถัดไปคือการคัดลอกข้อมูล ในกรณีนี้จะทดสอบด้วยการคัดลอกข้อมูลทั้งหมดที่อยู่ในไดเรกทอรี `IoTtweetRPi` ไปเก็บไว้ยังไดเรกทอรี `bk` สามารถทำได้ดังต่อไปนี้
+```
+$ rsync -vr IoTtweetRPi/ bk/IoTtweetRPi
+sending incremental file list
+created directory bk/IoTtweetRPi
+./
+IoTtweet.py
+README.md
+WriteDashboard.py
+simple_read_cpu_temp.py
+
+sent 2,713 bytes  received 132 bytes  5,690.00 bytes/sec
+total size is 2,388  speedup is 0.84
+```
+
+* ข้อมูลทั้งหมดที่อยู่ในไดเรกทอรี `IoTtweetRPi` จะถูกคัดลอกไปไว้ยังไดเรกทอรี `bk` โดยเก็บไว้ภายใต้ไดเรกทอรีย่อย `IoTtweetRPi`
+* จากนั้นตรวจสอบไดเรกทอรีและไฟล์ด้วยคำสั่ง `tree`
+```
+$ tree
+.
+├── bk
+│   └── IoTtweetRPi
+│       ├── IoTtweet.py
+│       ├── README.md
+│       ├── simple_read_cpu_temp.py
+│       └── WriteDashboard.py
+├── encode-decode.py
+└── IoTtweetRPi
+    ├── IoTtweet.py
+    ├── README.md
+    ├── simple_read_cpu_temp.py
+    └── WriteDashboard.py
+
+3 directories, 9 files
+```
+
 ### รายละเอียดเพิ่มเติม
 * https://www.tecmint.com/rsync-local-remote-file-synchronization-commands/
