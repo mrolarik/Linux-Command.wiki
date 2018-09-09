@@ -127,6 +127,37 @@ $ grep -c def IoTtweetRPi/IoTtweet.py
 ```
 * จากตัวอย่าง ระบบจะแสดงหมายเลข `2` นั่นแสดงว่าค้นพบคำว่า `def` จำนวน 2 ตำแหน่ง
 
+### การค้นหาข้อมูลจากไฟล์มากกว่า 1 ไฟล์
+
+* คำสั่ง `grep` นอกจากจะค้นหาจากไฟล์ที่ระบุ ยังสามารถค้นหาจากไฟล์มากกว่า 1 ไฟล์ได้ในคราวเดียวกัน แสดงดังตัวอย่างต่อไปนี้
+```
+$ grep -n 'IoT' IoTtweetRPi/*
+IoTtweetRPi/IoTtweet.py:19:        #Send to IoTtweet 
+IoTtweetRPi/IoTtweet.py:23:        #Display response from IoTtweet server
+IoTtweetRPi/IoTtweet.py:27:    #Get version of IoTtweet.py
+IoTtweetRPi/README.md:1:# IoTtweetRPi
+IoTtweetRPi/README.md:2:Simple code send data to https://www.IoTtweet.com (Free IoT Dashboard)
+IoTtweetRPi/README.md:4:How to use IoTtweet dashboard</br>
+IoTtweetRPi/README.md:7:[![Rpi3 with IoTtweet.png](https://s28.postimg.org/4j3z3fnr1/Rpi3_with_Io_Ttweet.png)](https://postimg.org/image/a7a9ubs3d/)
+IoTtweetRPi/simple_read_cpu_temp.py:1:from IoTtweet import *
+IoTtweetRPi/simple_read_cpu_temp.py:3:#Get version of IoTtweet.py
+IoTtweetRPi/simple_read_cpu_temp.py:7:#An IoTtweet account userid (6 digits)
+IoTtweetRPi/simple_read_cpu_temp.py:8:userid = 'YOUR USERID AN IoTtweet account'
+IoTtweetRPi/simple_read_cpu_temp.py:10:#An IoTtweet registered iot device key (My IoT garage)
+IoTtweetRPi/simple_read_cpu_temp.py:11:key = 'YOUR IoT device key'
+IoTtweetRPi/simple_read_cpu_temp.py:25:    #Send data to IoTtweet dashboard.
+IoTtweetRPi/simple_read_cpu_temp.py:28:    #Print response JSON from IoTtweet
+IoTtweetRPi/WriteDashboard.py:1:from IoTtweet import *
+IoTtweetRPi/WriteDashboard.py:3:#Get version of IoTtweet.py
+IoTtweetRPi/WriteDashboard.py:7:#An IoTtweet account userid (6 digits)
+IoTtweetRPi/WriteDashboard.py:8:userid = 'YOUR USERID AN IoTtweet account'
+IoTtweetRPi/WriteDashboard.py:10:#An IoTtweet registered iot device key (My IoT garage)
+IoTtweetRPi/WriteDashboard.py:11:key = 'YOUR IoT device key'
+IoTtweetRPi/WriteDashboard.py:21:#Send data to IoTtweet dashboard.
+IoTtweetRPi/WriteDashboard.py:24:#Print response JSON from IoTtweet
+```
+* จากคำสั่ง `grep -n 'IoT' IoTtweetRPi/*` หมายถึงการค้นหาคำว่า `IoT` จากไฟล์ทั้งหมดที่อยู่ในไดเรกทอรี `IottweetRPi`
+
 
 # Pipe (`|`)
 
