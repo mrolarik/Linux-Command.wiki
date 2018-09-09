@@ -43,38 +43,7 @@ def getversion():
 ```
 
 * จากตัวอย่างข้างต้นคำสั่ง `grep '' IoTtweetRPi/IoTtweet.py` จะมีผลลัพธ์ที่เหมือนกับคำสั่ง `cat IoTtweetRPi/IoTtweet.py`
-* หากต้องการแสดงหมายเลขกำกับในแต่ละบรรทัดสามารถใช้ตัวเลือก `n` ซึ่งคำสั่งแสดงดังต่อไปนี้
-```
-$ grep -n '' IoTtweetRPi/IoTtweet.py 
-1:import requests
-2:import time
-3:
-4:def WriteDashboard(_userid,_key,_slot0,_slot1,_slot2,_slot3,_tw,_twpb):
-5:
-6:    #Input data
-7:        userid = _userid
-8:        key = _key
-9:        slot0 = _slot0
-10:        slot1 = _slot1
-11:        slot2 = _slot2
-12:        slot3 = _slot3
-13:        tw = _tw
-14:        twpb = _twpb
-15:
-16:        #Merge data
-17:        payload = {'userid':userid, 'key':key, 'slot0':slot0,'slot1':slot1,'slot2':slot2,'slot3':slot3,'tw':tw,'twpb':twpb}
-18:
-19:        #Send to IoTtweet 
-20:        r = requests.get('http://api.iottweet.com',params=payload)
-21:        response = r.text
-22:        
-23:        #Display response from IoTtweet server
-24:        return response
-25:
-26:def getversion():
-27:    #Get version of IoTtweet.py
-28:        return '0.1'
-```
+
 
 ### การค้นหาข้อมูลจากไฟล์
 
