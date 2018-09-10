@@ -333,4 +333,169 @@ $ cat iris.data | grep -i iris-setosa
 5.0 3.3 1.4 0.2 Iris-setosa
 ```
 
-* จากนั้นสามารถส่งผลลัพธ์ข้างต้นไปยังคำสั่ง `sort` เพื่อจัดเรียงได้ดังต่อไปนี้
+* จากนั้นสามารถส่งผลลัพธ์ข้างต้นไปยังคำสั่ง `sort` เพื่อจัดเรียง ตัวอย่างแสดงดังต่อไปนี้
+```
+$ grep  Iris-setosa iris.data | sort
+4.3 3.0 1.1 0.1 Iris-setosa
+4.4 2.9 1.4 0.2 Iris-setosa
+4.4 3.0 1.3 0.2 Iris-setosa
+4.4 3.2 1.3 0.2 Iris-setosa
+4.5 2.3 1.3 0.3 Iris-setosa
+4.6 3.1 1.5 0.2 Iris-setosa
+4.6 3.2 1.4 0.2 Iris-setosa
+4.6 3.4 1.4 0.3 Iris-setosa
+4.6 3.6 1.0 0.2 Iris-setosa
+4.7 3.2 1.3 0.2 Iris-setosa
+4.7 3.2 1.6 0.2 Iris-setosa
+4.8 3.0 1.4 0.1 Iris-setosa
+4.8 3.0 1.4 0.3 Iris-setosa
+4.8 3.1 1.6 0.2 Iris-setosa
+4.8 3.4 1.6 0.2 Iris-setosa
+4.8 3.4 1.9 0.2 Iris-setosa
+4.9 3.0 1.4 0.2 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+5.0 3.0 1.6 0.2 Iris-setosa
+5.0 3.2 1.2 0.2 Iris-setosa
+5.0 3.3 1.4 0.2 Iris-setosa
+5.0 3.4 1.5 0.2 Iris-setosa
+5.0 3.4 1.6 0.4 Iris-setosa
+5.0 3.5 1.3 0.3 Iris-setosa
+5.0 3.5 1.6 0.6 Iris-setosa
+5.0 3.6 1.4 0.2 Iris-setosa
+5.1 3.3 1.7 0.5 Iris-setosa
+5.1 3.4 1.5 0.2 Iris-setosa
+5.1 3.5 1.4 0.2 Iris-setosa
+5.1 3.5 1.4 0.3 Iris-setosa
+5.1 3.7 1.5 0.4 Iris-setosa
+5.1 3.8 1.5 0.3 Iris-setosa
+5.1 3.8 1.6 0.2 Iris-setosa
+5.1 3.8 1.9 0.4 Iris-setosa
+5.2 3.4 1.4 0.2 Iris-setosa
+5.2 3.5 1.5 0.2 Iris-setosa
+5.2 4.1 1.5 0.1 Iris-setosa
+5.3 3.7 1.5 0.2 Iris-setosa
+5.4 3.4 1.5 0.4 Iris-setosa
+5.4 3.4 1.7 0.2 Iris-setosa
+5.4 3.7 1.5 0.2 Iris-setosa
+5.4 3.9 1.3 0.4 Iris-setosa
+5.4 3.9 1.7 0.4 Iris-setosa
+5.5 3.5 1.3 0.2 Iris-setosa
+5.5 4.2 1.4 0.2 Iris-setosa
+5.7 3.8 1.7 0.3 Iris-setosa
+5.7 4.4 1.5 0.4 Iris-setosa
+5.8 4.0 1.2 0.2 Iris-setosa
+```
+
+* จากตัวอย่างข้างต้น สามารถจัดเรียงผลลัพธ์โดยเรียงจากน้อยไปหามากด้วยคำสั่ง `sort` หรือหากต้องการจัดเรียงจากมากไปหาน้อยสามรถใช้ตัวเลือก `-r` แสดงดังตัวอย่างต่อไปนี้
+```
+$ grep  Iris-setosa iris.data | sort -r
+5.8 4.0 1.2 0.2 Iris-setosa
+5.7 4.4 1.5 0.4 Iris-setosa
+5.7 3.8 1.7 0.3 Iris-setosa
+5.5 4.2 1.4 0.2 Iris-setosa
+5.5 3.5 1.3 0.2 Iris-setosa
+5.4 3.9 1.7 0.4 Iris-setosa
+5.4 3.9 1.3 0.4 Iris-setosa
+5.4 3.7 1.5 0.2 Iris-setosa
+5.4 3.4 1.7 0.2 Iris-setosa
+5.4 3.4 1.5 0.4 Iris-setosa
+5.3 3.7 1.5 0.2 Iris-setosa
+5.2 4.1 1.5 0.1 Iris-setosa
+5.2 3.5 1.5 0.2 Iris-setosa
+5.2 3.4 1.4 0.2 Iris-setosa
+5.1 3.8 1.9 0.4 Iris-setosa
+5.1 3.8 1.6 0.2 Iris-setosa
+5.1 3.8 1.5 0.3 Iris-setosa
+5.1 3.7 1.5 0.4 Iris-setosa
+5.1 3.5 1.4 0.3 Iris-setosa
+5.1 3.5 1.4 0.2 Iris-setosa
+5.1 3.4 1.5 0.2 Iris-setosa
+5.1 3.3 1.7 0.5 Iris-setosa
+5.0 3.6 1.4 0.2 Iris-setosa
+5.0 3.5 1.6 0.6 Iris-setosa
+5.0 3.5 1.3 0.3 Iris-setosa
+5.0 3.4 1.6 0.4 Iris-setosa
+5.0 3.4 1.5 0.2 Iris-setosa
+5.0 3.3 1.4 0.2 Iris-setosa
+5.0 3.2 1.2 0.2 Iris-setosa
+5.0 3.0 1.6 0.2 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.0 1.4 0.2 Iris-setosa
+4.8 3.4 1.9 0.2 Iris-setosa
+4.8 3.4 1.6 0.2 Iris-setosa
+4.8 3.1 1.6 0.2 Iris-setosa
+4.8 3.0 1.4 0.3 Iris-setosa
+4.8 3.0 1.4 0.1 Iris-setosa
+4.7 3.2 1.6 0.2 Iris-setosa
+4.7 3.2 1.3 0.2 Iris-setosa
+4.6 3.6 1.0 0.2 Iris-setosa
+4.6 3.4 1.4 0.3 Iris-setosa
+4.6 3.2 1.4 0.2 Iris-setosa
+4.6 3.1 1.5 0.2 Iris-setosa
+4.5 2.3 1.3 0.3 Iris-setosa
+4.4 3.2 1.3 0.2 Iris-setosa
+4.4 3.0 1.3 0.2 Iris-setosa
+4.4 2.9 1.4 0.2 Iris-setosa
+4.3 3.0 1.1 0.1 Iris-setosa
+```
+
+* คำสั่ง `sort` ยังสามารถจัดเรียงโดยเรียงจากลำดับของคอลัมน์ โดยใช้ตัวเลือก `-k` ดังตัวอย่างต่อไปนี้
+```
+$ grep  Iris-setosa iris.data | sort -k 2
+4.5 2.3 1.3 0.3 Iris-setosa
+4.4 2.9 1.4 0.2 Iris-setosa
+4.3 3.0 1.1 0.1 Iris-setosa
+4.4 3.0 1.3 0.2 Iris-setosa
+4.8 3.0 1.4 0.1 Iris-setosa
+4.9 3.0 1.4 0.2 Iris-setosa
+4.8 3.0 1.4 0.3 Iris-setosa
+5.0 3.0 1.6 0.2 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.9 3.1 1.5 0.1 Iris-setosa
+4.6 3.1 1.5 0.2 Iris-setosa
+4.8 3.1 1.6 0.2 Iris-setosa
+5.0 3.2 1.2 0.2 Iris-setosa
+4.4 3.2 1.3 0.2 Iris-setosa
+4.7 3.2 1.3 0.2 Iris-setosa
+4.6 3.2 1.4 0.2 Iris-setosa
+4.7 3.2 1.6 0.2 Iris-setosa
+5.0 3.3 1.4 0.2 Iris-setosa
+5.1 3.3 1.7 0.5 Iris-setosa
+5.2 3.4 1.4 0.2 Iris-setosa
+4.6 3.4 1.4 0.3 Iris-setosa
+5.0 3.4 1.5 0.2 Iris-setosa
+5.1 3.4 1.5 0.2 Iris-setosa
+5.4 3.4 1.5 0.4 Iris-setosa
+4.8 3.4 1.6 0.2 Iris-setosa
+5.0 3.4 1.6 0.4 Iris-setosa
+5.4 3.4 1.7 0.2 Iris-setosa
+4.8 3.4 1.9 0.2 Iris-setosa
+5.5 3.5 1.3 0.2 Iris-setosa
+5.0 3.5 1.3 0.3 Iris-setosa
+5.1 3.5 1.4 0.2 Iris-setosa
+5.1 3.5 1.4 0.3 Iris-setosa
+5.2 3.5 1.5 0.2 Iris-setosa
+5.0 3.5 1.6 0.6 Iris-setosa
+4.6 3.6 1.0 0.2 Iris-setosa
+5.0 3.6 1.4 0.2 Iris-setosa
+5.3 3.7 1.5 0.2 Iris-setosa
+5.4 3.7 1.5 0.2 Iris-setosa
+5.1 3.7 1.5 0.4 Iris-setosa
+5.1 3.8 1.5 0.3 Iris-setosa
+5.1 3.8 1.6 0.2 Iris-setosa
+5.7 3.8 1.7 0.3 Iris-setosa
+5.1 3.8 1.9 0.4 Iris-setosa
+5.4 3.9 1.3 0.4 Iris-setosa
+5.4 3.9 1.7 0.4 Iris-setosa
+5.8 4.0 1.2 0.2 Iris-setosa
+5.2 4.1 1.5 0.1 Iris-setosa
+5.5 4.2 1.4 0.2 Iris-setosa
+5.7 4.4 1.5 0.4 Iris-setosa
+```
+
+* จากตัวอย่างข้างต้น กำหนดให้ตัวเลือก `-k 2` หมายถึง ให้จัดเรียงตามคอลัมน์ที่ 2 ซึ่งผลลัพธ์คือการจัดเรียงจากคอมลัมน์สอง โดยเรียงจากน้อยไปมาก 
