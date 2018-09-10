@@ -157,6 +157,83 @@ drwxrwxr-x 2 kaveepoj kaveepoj 4096 ก.ย.   6 09:28 tmp1
 ```
 
 * จากตัวอย่างข้างต้น คือการอ่านข้อมูลจากไฟล์ `iris_sample.data` และนำมาประมวลผลต่อด้วยคำสั่ง `grep 'drw'` เพื่อค้นหาข้อมูล `'drw'` ซึ่งผลลัพธ์ที่ได้จะเหมือนกับคำสั่งดังต่อไปนี้ `grep 'drw' iris_sample.data`
+```
+$ grep 'drw' iris_sample.data 
+drwxrwxr-x 5 kaveepoj kaveepoj 4096 ก.ย.  10 16:38 .
+drwxr-xr-x 4 kaveepoj kaveepoj 4096 ก.ย.   5 10:08 ..
+drwxrwxr-x 2 kaveepoj kaveepoj 4096 ก.ย.   6 09:26 html
+drwxrwxr-x 2 kaveepoj kaveepoj 4096 ก.ย.   6 16:20 test
+drwxrwxr-x 2 kaveepoj kaveepoj 4096 ก.ย.   6 09:28 tmp1
+```
+
+## การใช้เครื่องหมาย `2>` หรือ `>&' ในการ `redirect` 
+
+* เครื่องหมาย `2>` หรือ `>&' หมายถึงการจัดเก็บเฉพาะข้อผิดพลาด (error message) ลงไปไว้ในไฟล์เท่านั้น ดังนั้น หากคำสั่งที่พิมพ์ลงไปในเทอร์มินัล (terminal) ไม่มีข้อผิดพลาด ดังนั้น ก็จะไม่มีไฟล์ใด ๆ เกิดขึ้น
+* เริ่มต้นทดสอบด้วยการพิมพ์คำสั่ง `tree` เพื่อดูโครงสร้างของไฟล์และไดเรกทอรี
+```
+$ tree
+.
+├── html
+│   └── index.html
+├── iris.data
+├── iris_sample.data
+├── sample.data
+├── test
+└── tmp1
+    ├── index.htm
+    └── index.html
+
+3 directories, 6 files
+```
+
+* จากนั้นทดสอบด้วยคำสั่ง `ls -la htm` ซึ่งไดเรกทอรี `htm` ไม่มีอยู่ในโครงสร้าง ดังนั้นจึงจะเกิดข้อผิดพลาด (error message) ดังต่อไปนี้
+```
+$ ls -la htm
+ls: cannot access 'htm': No such file or directory
+```
+* จากข้อผิดพลาดข้างต้น แสดงให้เห็นว่าไม่มีไดเรกทอรี `html` จึงทำให้ไม่สามารถเข้าถึงข้อมูลได้
+* ดังนั้นหากต้องการที่จะเก็บข้อผิดพลาดไว้ตรวจสอบภายหลังสามารถทำได้โดยใช้คำสั่งดังต่อไปนี้
+```
+$ ls -la htm 2> error.log
+```
+
+* จากคำสั่งข้างต้น จะเกิดข้อผิดพลาด และข้อผิดพลาดนั้นจะถูกบันทึกเก็บไว้ในไฟล์ `error.log` สามารถพิมพ์คำสั่ง `tree` เพื่อดูไฟล์ แสดงดังต่อไปนี้
+```
+$ tree
+.
+├── error.log
+├── html
+│   └── index.html
+├── iris.data
+├── iris_sample.data
+├── sample.data
+├── test
+└── tmp1
+    ├── index.htm
+    └── index.html
+
+3 directories, 7 files
+```
+
+* สามารถดูข้อผิดพลาดที่เกิดขึ้นจากคำสั่ง `ls -la htm` ดังนี้
+```
+$ cat error.log 
+ls: cannot access 'htm': No such file or directory
+```
+
+* ในกรณีที่ไม่พบข้อผิดพลาด สามารถทดสอบได้ดังนี้
+```
+$ ls -la html 2> error1.log
+total 8
+drwxrwxr-x 2 kaveepoj kaveepoj 4096 ก.ย.   6 09:26 .
+drwxrwxr-x 5 kaveepoj kaveepoj 4096 ก.ย.  10 16:51 ..
+-rw-rw-r-- 1 kaveepoj kaveepoj    0 ก.ย.   5 11:00 index.html
+```
+
+* จากตัวอย่างข้างต้น เมื่อใช้คำสั่ง `ls -la html` จะไม่พบข้อผิดพลาดใด ๆ เนื่องจากไดเรกทอรี `hml` ปรากฎอยู่ในไดเรกทอรีปัจจุบัน ดังนั้น ไฟล์ `error1.log` จึงไม่มีข้อความใด ๆ ปรากฎอยู่ สามารถตรวจสอบข้อมูลที่อยู่ในไฟล์ได้ดังนี้
+```
+$ cat error1.log
+```
 
 
 ## รายละเอียดเพิ่มเติม
