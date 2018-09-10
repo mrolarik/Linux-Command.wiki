@@ -100,7 +100,6 @@ kaveepoj@ProLiantMicroServer:~/Desktop$ tree
 ในคำสั่ง `tree` หากต้องการดูตัวเลือก (Option) ทั้งหมดสามารถทำได้โดยพิมพ์คำสั่ง ดังต่อไปนี้
 ```
 $ tree --help
-$ tree --help
 usage: tree [-acdfghilnpqrstuvxACDFJQNSUX] [-H baseHREF] [-T title ]
 	[-L level [-R]] [-P pattern] [-I pattern] [-o filename] [--version]
 	[--help] [--inodes] [--device] [--noreport] [--nolinks] [--dirsfirst]
