@@ -183,3 +183,87 @@ def getversion():
 def WriteDashboard(_userid,_key,_slot0,_slot1,_slot2,_slot3,_tw,_twpb):
 ```
 * จากตัวอย่างแสดงให้เห็นว่าผลลัพธ์ที่ได้จากคำสั่งที่ 1 จะถูกต้องส่งไปยังคำสั่งที่สองด้วยเครื่องหมาย `|` และคำสั่งที่สองก็จะถูกส่งต่อไปยังคำสั่งถัดไป 
+
+
+## การใช้คำสั่งร่วมกันระหว่าง `grep` และ `sort` 
+
+* `grep` เป็นคำสั่งที่ใช้สำหรับการค้นหาข้อมูล (match) โดยสามารถค้นหาจากเนื้อหาที่อยู่ในไฟล์ข้อมูล หรือผลลัพธ์ (output) ที่ถูกส่งมาจากคำสั่งอื่น ๆ และคำสั่ง `sort` เป็นคำสั่งที่ใช้สำหรับการจัดเรียงข้อมูล ตัวอย่างดังต่อไปนี้แสดงให้เห็นถึงการนำคำสั่ง `grep` และ `sort` มาใช้งานร่วมกันโดยใช้เครื่องหมาย pipe (`|`) เป็นตัวเชื่อมระหว่างคำสั่งแรกและคำสั่งที่สอง
+* เริ่มต้นด้วยการดาวน์โหลดข้อมูลดอกไม้ `iris flower dataset` จากเว็บไซต์ `https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data` ด้วยคำสั่ง `wget` แสดงดังต่อไปนี้
+```
+$ wget https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data
+--2018-09-10 14:02:59--  https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data
+Resolving archive.ics.uci.edu (archive.ics.uci.edu)... 128.195.10.249
+Connecting to archive.ics.uci.edu (archive.ics.uci.edu)|128.195.10.249|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 4551 (4.4K) [text/plain]
+Saving to: ‘iris.data’
+
+iris.data                                     100%[===============================================================================================>]   4.44K  --.-KB/s    in 0s      
+
+2018-09-10 14:03:00 (17.3 MB/s) - ‘iris.data’ saved [4551/4551]
+```
+
+* โดย `wget` เป็นคำสั่งสำหรับการดาวน์โหลดข้อมูลจากอินเทอร์เน็ต จากคำสั่งข้างต้น ระบบจึงดาวน์โหลดไฟล์ชื่อ `iris.data` จากเว็บไซต์ลงมาเก็บไว้ที่ไดเรกทอรี
+* เมื่อดาวน์โหลดเสร็จสามารถใช้คำสั่ง `tree` หรือ `ls` เพื่อตรวจสอบข้อมูล แสดงดังต่อไปนี้
+คำสั่ง `tree`
+```
+$ tree
+.
+├── html
+│   └── index.html
+├── iris.data
+├── test
+└── tmp1
+    ├── index.htm
+    └── index.html
+
+3 directories, 4 files
+```
+หรือคำสั่ง `ls`
+```
+$ ls
+html  iris.data  test  tmp1
+```
+* จากการตรวจสอบพบว่าไฟล์ `iris.data` ถูกดาวน์โหลดเก็บไว้ในไดเรกทอรีเป็นที่เรียบร้อย จากนั้นสามารถตรวจสอบข้อมูลที่อยู่ในไฟล์ด้วยคำสั่งดังต่อไปนี้
+```
+$ grep -n '' iris.data
+...
+...
+137:6.3,3.4,5.6,2.4,Iris-virginica
+138:6.4,3.1,5.5,1.8,Iris-virginica
+139:6.0,3.0,4.8,1.8,Iris-virginica
+140:6.9,3.1,5.4,2.1,Iris-virginica
+141:6.7,3.1,5.6,2.4,Iris-virginica
+142:6.9,3.1,5.1,2.3,Iris-virginica
+143:5.8,2.7,5.1,1.9,Iris-virginica
+144:6.8,3.2,5.9,2.3,Iris-virginica
+145:6.7,3.3,5.7,2.5,Iris-virginica
+146:6.7,3.0,5.2,2.3,Iris-virginica
+147:6.3,2.5,5.0,1.9,Iris-virginica
+148:6.5,3.0,5.2,2.0,Iris-virginica
+149:6.2,3.4,5.4,2.3,Iris-virginica
+150:5.9,3.0,5.1,1.8,Iris-virginica
+```
+หรือคำสั่ง
+```
+   137	6.3,3.4,5.6,2.4,Iris-virginica
+   138	6.4,3.1,5.5,1.8,Iris-virginica
+   139	6.0,3.0,4.8,1.8,Iris-virginica
+   140	6.9,3.1,5.4,2.1,Iris-virginica
+   141	6.7,3.1,5.6,2.4,Iris-virginica
+   142	6.9,3.1,5.1,2.3,Iris-virginica
+   143	5.8,2.7,5.1,1.9,Iris-virginica
+   144	6.8,3.2,5.9,2.3,Iris-virginica
+   145	6.7,3.3,5.7,2.5,Iris-virginica
+   146	6.7,3.0,5.2,2.3,Iris-virginica
+   147	6.3,2.5,5.0,1.9,Iris-virginica
+   148	6.5,3.0,5.2,2.0,Iris-virginica
+   149	6.2,3.4,5.4,2.3,Iris-virginica
+   150	5.9,3.0,5.1,1.8,Iris-virginica
+```
+* จากคำสั่ง `grep` และ `cat` แสดงให้เห็นว่าไฟล์ `iris.data` มีข้อมูลทั้งหมด 150 แถว
+* นอกจากทั้ง 2 คำสั่ง ยังสามารถใช้คำสั่ง `wc` เพื่อแสดงจำนวนบรรทัดข้อมูลที่อยู่ในไฟล์ได้ ดังตัวอย่างต่อไปนี้
+```
+$ wc -l iris.data 
+150 iris.data
+```
