@@ -1,5 +1,6 @@
 Welcome to the Linux-Command wiki!
 
+* [Basic File system commands](https://github.com/mrolarik/Linux-Command/wiki/Basic-Filesystem-Commands)
 * [tree](https://github.com/mrolarik/Linux-Command/wiki/tree)
 * [cp - copy files and directories](https://github.com/mrolarik/Linux-Command/wiki/cp-:-copy-files-and-directories)
 * [mv - move files and directories](https://github.com/mrolarik/Linux-Command/wiki/mv-:-move-files-and-directories)
